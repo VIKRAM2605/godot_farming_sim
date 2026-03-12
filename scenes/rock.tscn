@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://djcs174clygx4"]
+
+[ext_resource type="Texture2D" uid="uid://cuutnt6yrdge6" path="res://assets/image/Objects/Basic Grass Biom things 1.png" id="1_1di36"]
+[ext_resource type="Script" uid="uid://dcpuqp5o5rran" path="res://scripts/rock.gd" id="1_mek2u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mek2u"]
+atlas = ExtResource("1_1di36")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ik6fu"]
+radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_872ht"]
+size = Vector2(13, 11)
+
+[node name="rock" type="Area2D" unique_id=2065362404]
+script = ExtResource("1_mek2u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=13443043]
+texture_filter = 1
+texture = SubResource("AtlasTexture_mek2u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=230456415]
+shape = SubResource("CircleShape2D_ik6fu")
+debug_color = Color(0.9660477, 0, 0.48590398, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1680040806]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1227223673]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_872ht")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

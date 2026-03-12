@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bsdpysscg1ebx"]
+
+[ext_resource type="Texture2D" uid="uid://cuutnt6yrdge6" path="res://assets/image/Objects/Basic Grass Biom things 1.png" id="1_hmdus"]
+[ext_resource type="Script" uid="uid://l0cs4u4km4qu" path="res://scripts/stone.gd" id="1_tuldt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuldt"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(114, 18, 10, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f651v"]
+radius = 4.1231055
+
+[node name="stone" type="Area2D" unique_id=1517006588]
+script = ExtResource("1_tuldt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1752455432]
+texture_filter = 1
+texture = SubResource("AtlasTexture_tuldt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=608700253]
+shape = SubResource("CircleShape2D_f651v")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

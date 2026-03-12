@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bg13x1x8kpxqv"]
+
+[ext_resource type="Texture2D" uid="uid://bohm6w5t2vrmo" path="res://assets/image/Objects/Basic_Grass_Biom_things.png" id="1_avsvi"]
+[ext_resource type="Shader" uid="uid://b4hg01xdtnik5" path="res://scenes/tree_shake.gdshader" id="1_viusy"]
+[ext_resource type="Script" uid="uid://cflj76ll86my0" path="res://scripts/tree.gd" id="1_vplca"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_viusy"]
+resource_local_to_scene = true
+shader = ExtResource("1_viusy")
+shader_parameter/shake_intensity = 1.0
+shader_parameter/shake_speed = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_viusy"]
+atlas = ExtResource("1_avsvi")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vplca"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_viusy"]
+size = Vector2(8, 17)
+
+[node name="tree" type="Area2D" unique_id=514013583]
+script = ExtResource("1_vplca")
+
+[node name="tree" type="Sprite2D" parent="." unique_id=523759912]
+texture_filter = 1
+material = SubResource("ShaderMaterial_viusy")
+position = Vector2(0, -14)
+texture = SubResource("AtlasTexture_viusy")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384033529]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_vplca")
+debug_color = Color(0.9661066, 0, 0.48554355, 0.41960785)
+metadata/_edit_group_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1222507535]
+
+[node name="collisionHeight" type="CollisionShape2D" parent="StaticBody2D" unique_id=467845114]
+position = Vector2(0, -10.5)
+shape = SubResource("RectangleShape2D_viusy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

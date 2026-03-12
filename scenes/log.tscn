@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dgsymap535gue"]
+
+[ext_resource type="Script" uid="uid://2web1plf6uie" path="res://scripts/log.gd" id="1_pt1ea"]
+[ext_resource type="Texture2D" uid="uid://cuutnt6yrdge6" path="res://assets/image/Objects/Basic Grass Biom things 1.png" id="1_spugk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pt1ea"]
+atlas = ExtResource("1_spugk")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvwyr"]
+size = Vector2(16, 8)
+
+[node name="log" type="Area2D" unique_id=1226643169]
+script = ExtResource("1_pt1ea")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23151515]
+texture_filter = 1
+texture = SubResource("AtlasTexture_pt1ea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1192891763]
+texture_filter = 1
+shape = SubResource("RectangleShape2D_gvwyr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
